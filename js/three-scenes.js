@@ -1,4 +1,4 @@
-/* Interactive Three.js 3D Scenes for Episode 21: Sana */
+/* Interactive Three.js 3D Scenes for Episode 22: Sana */
 (function () {
   if (typeof THREE === 'undefined') {
     window.Sana3D = {
