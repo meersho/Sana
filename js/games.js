@@ -1,4 +1,4 @@
-/* Interactive Logic & Cute Birthday Mini-Games for Episode 21: Sana */
+/* Interactive Logic & Cute Birthday Mini-Games for Episode 22: Sana */
 (function () {
   const photos = [
     { src: 'assets/photos/01.jpg', cap: 'garden era' },
@@ -282,7 +282,7 @@
     'Forever my shorty (arm-rest privileges active)',
     'Chai always tastes better when you are rambling',
     'Main character energy: 1000%',
-    '21 looks iconic on you already',
+    '22 looks iconic on you already',
     'Best dramatic gasp in the neighborhood',
     'Still my favorite two-doors-away human',
     'May every cliffhanger this year land in your favor',
@@ -299,7 +299,7 @@
     if (balloonScoreEl) balloonScoreEl.textContent = String(poppedCount);
     if (wishToastEl) {
       wishToastEl.textContent = poppedCount === 10
-        ? 'All 10 wishes unlocked! Happy 21st, Twin!'
+        ? 'All 10 wishes unlocked! Happy 22st, Twin!'
         : `"${note}"`;
     }
     if (window.SanaAudio) window.SanaAudio.playPop();
@@ -350,7 +350,7 @@
       btn.setAttribute('aria-label', 'Hidden photo card');
       btn.innerHTML = `
         <div class="mem-inner">
-          <div class="mem-front">21<span>SANA</span></div>
+          <div class="mem-front">22<span>SANA</span></div>
           <div class="mem-back"><img src="${cardData.src}" alt="${cardData.cap}"></div>
         </div>
       `;
@@ -466,7 +466,7 @@
     function endCatcher() {
       running = false;
       clearInterval(timerInterval);
-      const won = score >= 21;
+      const won = score >= 22;
       if (won) {
         launchConfetti(90);
         if (window.SanaAudio) window.SanaAudio.playFanfare();
@@ -476,10 +476,10 @@
         const h4 = catcherOverlay.querySelector('h4');
         const p = catcherOverlay.querySelector('p');
         const btn = catcherOverlay.querySelector('button');
-        if (h4) h4.textContent = won ? '21st Birthday Queen!' : `Nice Try! Score: ${score}`;
+        if (h4) h4.textContent = won ? '22nd Birthday Queen!' : `Nice Try! Score: ${score}`;
         if (p) p.textContent = won
           ? `You scored ${score} points! Certified chai & cake champion.`
-          : `You caught ${score} points — get 21+ to unlock the birthday crown!`;
+          : `You caught ${score} points — get 22+ to unlock the birthday crown!`;
         if (btn) btn.textContent = 'Play Again';
       }
     }
@@ -537,7 +537,7 @@
       cctx.fillStyle = '#2b0f16';
       cctx.font = 'bold 10px Poppins, sans-serif';
       cctx.textAlign = 'center';
-      cctx.fillText('SANA 21', basketX, by + 13);
+      cctx.fillText('SANA 22', basketX, by + 13);
 
       // Items
       cctx.font = '24px serif';
@@ -643,7 +643,7 @@
     if (blown) return;
     blown = true;
     if (window.Sana3D) window.Sana3D.blowOutCake();
-    if (finaleMsg) finaleMsg.textContent = 'Happy 21st, Twin 🎂';
+    if (finaleMsg) finaleMsg.textContent = 'Happy 22st, Twin 🎂';
     if (relightBtn) relightBtn.hidden = false;
     if (window.SanaAudio) window.SanaAudio.playFanfare();
     launchConfetti(160);
