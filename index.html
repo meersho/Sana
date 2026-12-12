@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode 21: Sana</title>
+  <meta name="description" content="A one-night-only production starring Sana — Episode 21.">
+  <meta property="og:title" content="Episode 21: Sana">
+  <meta property="og:description" content="Starring the girl who's been my twin since before either of us had a say in it.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1a0a0f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232b0f16'/><text x='50' y='66' font-size='54' text-anchor='middle' fill='%23cfa15a' font-family='Georgia,serif' font-style='italic'>21</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="three-bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="film-grain" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<nav class="cinema-nav" aria-label="Episode navigation">
+  <button class="nav-pill active" data-target="title">Intro</button>
+  <button class="nav-pill" data-target="ep1">Ep. 01</button>
+  <button class="nav-pill" data-target="ep2">Ep. 02</button>
+  <button class="nav-pill" data-target="ep3">Ep. 03</button>
+  <button class="nav-pill" data-target="bonus">Arcade</button>
+  <button class="nav-pill" data-target="ep4">Ep. 04</button>
+  <button class="nav-pill" data-target="ep5">Finale</button>
+</nav>
+
+<button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle birthday music box soundtrack">
+  <span class="sound-dot"></span>
+  <span id="soundLabel">Sound: Off</span>
+</button>
+
+<!-- TITLE -->
+<section id="title" data-scene="title">
+  <canvas id="three-hero" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow">A ONE-NIGHT-ONLY PRODUCTION</div>
+    <h1 class="title-main">EPISODE <em>21</em><br>SANA</h1>
+    <p class="subtag">Starring the girl who's been my twin since before either of us had a say in it.</p>
+    <button class="play-wrap" id="pressPlayBtn" type="button" aria-label="Press Play to start Episode 01">
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="play-label">PRESS PLAY</div>
+    </button>
+    <div class="hero-hint">move cursor to tilt the 3D stage</div>
+  </div>
+  <div class="scroll-cue">scroll &middot; there's more</div>
+</section>
+
+<!-- EPISODE 1: OLD NEIGHBORHOOD -->
+<section id="ep1" data-scene="ep1">
+  <div class="ep-tag"><span class="ep-num">Ep. 01</span></div>
+  <h2 class="ep-title">The Pilot</h2>
+  <p class="ep-sub">Same streets, same city, two kids who didn't choose each other and ended up stuck for life anyway.</p>
+
+  <div class="polaroid-stage">
+    <div class="polaroid-card" id="polaroidCard" role="button" tabindex="0" aria-label="Flip polaroid to read handwritten note">
+      <figure class="polaroid">
+        <img src="assets/photos/polaroid.jpg" alt="Childhood polaroid memory">
+        <figcaption>before either of us knew what "twin" meant</figcaption>
+      </figure>
+      <div class="polaroid-back">
+        <span class="polaroid-back-stamp">SCENE 01 &bull; ARCHIVE</span>
+        <p>"Two doors apart, zero personal space, twenty-one years of inside jokes."</p>
+        <span class="polaroid-back-stamp">TAP TO FLIP BACK</span>
+      </div>
+    </div>
+  </div>
+  <div class="polaroid-hint">tap polaroid to flip</div>
+
+  <p class="caption-block">Long before group chats and 2am calls, we were just two kids from the same gully, growing up two doors apart. Every city I move to, every new place I meet people in, nothing has replaced that &mdash; <b>home still means the street we both grew up on.</b> That's the kind of history you can't manufacture. It just happens to you, and then it stays.</p>
+</section>
+
+<!-- EPISODE 2: GALLERY -->
+<section id="ep2" data-scene="ep2">
+  <div class="ep-tag"><span class="ep-num">Ep. 02</span></div>
+  <h2 class="ep-title">The Twin Arc</h2>
+  <p class="ep-sub">Every era, every outfit change, every main-character moment. Swipe, drag, or spin in 3D.</p>
+
+  <div class="mode-switch" role="tablist" aria-label="Gallery display mode">
+    <button class="mode-btn active" id="mode3dBtn" type="button" role="tab" aria-selected="true">3D Carousel</button>
+    <button class="mode-btn" id="modeDeckBtn" type="button" role="tab" aria-selected="false">Card Stack</button>
+  </div>
+
+  <div class="gallery-view" id="view3d">
+    <div class="three-gallery-stage" id="threeGalleryStage">
+      <canvas id="three-gallery" aria-label="Interactive 3D photo ring"></canvas>
+      <div class="three-caption-pill" id="threeCaption">01 &middot; garden era</div>
+    </div>
+  </div>
+
+  <div class="gallery-view" id="viewDeck" hidden>
+    <div class="deck" id="deck"></div>
+  </div>
+
+  <div class="deck-controls">
+    <button class="nav-btn" id="prevCardBtn" type="button" aria-label="Previous photo">&#8592;</button>
+    <button class="nav-btn" id="nextCardBtn" type="button" aria-label="Next photo">&#8594;</button>
+  </div>
+  <div class="deck-counter" id="deckCounter">01 / 11</div>
+</section>
+
+<!-- EPISODE 3: QUIZ -->
+<section id="ep3" data-scene="ep3">
+  <div class="ep-tag"><span class="ep-num">Ep. 03</span></div>
+  <h2 class="ep-title">Which Drama Era Are You In Today?</h2>
+  <p class="ep-sub">A completely unscientific, deeply biased quiz written by your twin.</p>
+
+  <div class="quiz-box">
+    <div class="q-progress" id="qProgress"></div>
+
+    <div class="q-card active" data-q="0">
+      <div class="q-text">It's 11pm and your phone buzzes. It's probably&mdash;</div>
+      <button class="q-opt" type="button" data-s="0">Your twin, mid-crisis over something trivial</button>
+      <button class="q-opt" type="button" data-s="1">A cliffhanger text that says "call me" with no context</button>
+      <button class="q-opt" type="button" data-s="2">A voice note that's just you laughing for 40 seconds</button>
+      <button class="q-opt" type="button" data-s="3">Nothing &mdash; you're already asleep, main character energy</button>
+    </div>
+
+    <div class="q-card" data-q="1">
+      <div class="q-text">Pick the soundtrack to your current chapter:</div>
+      <button class="q-opt" type="button" data-s="0">Something dramatic and slightly unnecessary</button>
+      <button class="q-opt" type="button" data-s="1">A slow sad OST that makes everything feel cinematic</button>
+      <button class="q-opt" type="button" data-s="2">Whatever's stuck in your head from the last drama you watched</button>
+      <button class="q-opt" type="button" data-s="3">Silence. You're the calm before the twist.</button>
+    </div>
+
+    <div class="q-card" data-q="2">
+      <div class="q-text">A plot twist happens in your life. Your first move:</div>
+      <button class="q-opt" type="button" data-s="1">Dramatic gasp, immediately call your twin</button>
+      <button class="q-opt" type="button" data-s="0">Pretend you saw it coming the whole time</button>
+      <button class="q-opt" type="button" data-s="3">Handle it quietly, tell everyone three weeks later</button>
+      <button class="q-opt" type="button" data-s="2">Turn it into a bit. Everything's a bit.</button>
+    </div>
+
+    <div class="q-card" data-q="3">
+      <div class="q-text">Your ideal "episode" right now looks like:</div>
+      <button class="q-opt" type="button" data-s="2">Chaos, chai, and bad decisions with the right people</button>
+      <button class="q-opt" type="button" data-s="0">A slow burn finally paying off</button>
+      <button class="q-opt" type="button" data-s="1">Everyone crying in a doorway, including you</button>
+      <button class="q-opt" type="button" data-s="3">A quiet finale where the lead finally gets what she deserves</button>
+    </div>
+
+    <div class="result" data-r="0">
+      <div class="result-title">The Slow Burn Special</div>
+      <p class="result-desc">You're in the long, quiet build-up episode &mdash; the one before everything pays off. Nothing dramatic is happening on the surface, but anyone paying attention knows the real moment is coming. Stay patient, twin. The finale's going to be worth it.</p>
+      <button class="retry" type="button" onclick="resetQuiz()">Watch it again</button>
+    </div>
+    <div class="result" data-r="1">
+      <div class="result-title">The Emotional Climax</div>
+      <p class="result-desc">You're deep in a feelings episode. Everything is heightened, everyone's a little too dramatic, and somehow it all still makes sense by the end. Classic you &mdash; turning a normal Tuesday into something worth narrating.</p>
+      <button class="retry" type="button" onclick="resetQuiz()">Watch it again</button>
+    </div>
+    <div class="result" data-r="2">
+      <div class="result-title">The Comic Relief Arc</div>
+      <p class="result-desc">You're carrying this whole season on vibes and one-liners alone. Every scene you're in is funnier because you're in it. Never change this about yourself &mdash; the world needs more comic relief leads.</p>
+      <button class="retry" type="button" onclick="resetQuiz()">Watch it again</button>
+    </div>
+    <div class="result" data-r="3">
+      <div class="result-title">The Main Character Finale</div>
+      <p class="result-desc">You're in your main character era, and it's about time. Calm, a little unbothered, quietly winning. Whatever's been building up is about to land exactly right &mdash; happy 21st, this one's your season.</p>
+      <button class="retry" type="button" onclick="resetQuiz()">Watch it again</button>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS: MINI GAMES ARCADE -->
+<section id="bonus" data-scene="bonus">
+  <div class="ep-tag"><span class="ep-num">Bonus Reel</span></div>
+  <h2 class="ep-title">The Twin Arcade</h2>
+  <p class="ep-sub">Three tiny birthday mini-games because one episode wasn't enough.</p>
+
+  <div class="arcade-shell">
+    <div class="arcade-tabs" role="tablist" aria-label="Birthday mini games">
+      <button class="arcade-tab active" data-game="balloons" type="button">&#127880; 3D Wish Pop</button>
+      <button class="arcade-tab" data-game="memory" type="button">&#128248; Era Match</button>
+      <button class="arcade-tab" data-game="catcher" type="button">&#9749; Chai Catcher</button>
+    </div>
+
+    <!-- MINI GAME 1: THREE.JS 3D BALLOON POP -->
+    <div class="game-panel active" id="panel-balloons">
+      <div class="game-hud">
+        <span>Popped: <strong id="balloonScore">0</strong> / 10 wishes</span>
+        <button class="game-btn-sm" id="resetBalloonsBtn" type="button">Release More</button>
+      </div>
+      <div class="balloon-stage">
+        <canvas id="three-balloons" aria-label="3D birthday wish balloons mini game"></canvas>
+      </div>
+      <div class="wish-toast" id="wishToast">Tap floating 3D balloons to pop open tiny birthday notes</div>
+    </div>
+
+    <!-- MINI GAME 2: PHOTO MEMORY MATCH -->
+    <div class="game-panel" id="panel-memory">
+      <div class="game-hud">
+        <span>Matches: <strong id="memMatches">0</strong> / 6 &bull; Moves: <strong id="memMoves">0</strong></span>
+        <button class="game-btn-sm" id="resetMemoryBtn" type="button">Shuffle Cards</button>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="wish-toast" id="memoryToast">Match Sana's eras in pairs</div>
+    </div>
+
+    <!-- MINI GAME 3: CHAI & CAKE CATCHER -->
+    <div class="game-panel" id="panel-catcher">
+      <div class="game-hud">
+        <span>Score: <strong id="catcherScore">0</strong> / 21 &bull; Time: <strong id="catcherTime">30</strong>s</span>
+        <button class="game-btn-sm" id="restartCatcherBtn" type="button">Restart</button>
+      </div>
+      <div class="catcher-wrap">
+        <canvas id="catcher-canvas" width="460" height="320" aria-label="Chai and Cake Catcher game"></canvas>
+        <div class="catcher-overlay" id="catcherOverlay">
+          <h4>Chai &amp; Cake Catcher</h4>
+          <p>Move with your finger, mouse, or arrow keys. Catch &#9749; (+1), &#127856; (+2), &#11088; (+3) &mdash; dodge &#9200; alarms! Reach 21 to win.</p>
+          <button class="cake-btn" id="startCatcherBtn" type="button">Start Round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODE 4: LETTER -->
+<section id="ep4" data-scene="ep4">
+  <div class="ep-tag"><span class="ep-num">Ep. 04</span></div>
+  <h2 class="ep-title">A Word From Your Twin</h2>
+  <p class="ep-sub">Unskippable. No fast-forward button on this one.</p>
+  <button class="envelope" id="envelopeBtn" type="button" aria-label="Open birthday letter">
+    <div class="env-body">
+      <div class="env-flap"></div>
+      <div class="env-seal">S</div>
+    </div>
+  </button>
+  <div class="env-note">tap to open</div>
+</section>
+
+<div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+  <div class="letter-paper">
+    <h3 id="letterHeading">Twin,</h3>
+    <p>Happy 21st. I keep trying to write this like a normal message and it keeps turning into a whole speech, so just let me have this one.</p>
+    <p>We didn't pick each other &mdash; we just happened to grow up on the same street, in the same city, and somehow that turned into something that's lasted longer than most actual choices I've made. You've been my shorty since the day I realized I could rest my arm on your head, and twenty-one years in, that's still one of the best bits we've got.</p>
+    <p>You're the person I send half-finished thoughts to at weird hours, knowing you'll either finish the sentence for me or completely derail it in the best way. That's a rare thing to have. I don't say it enough, so I'm saying it here, in writing, where you can't interrupt me.</p>
+    <p>Here's to twenty-one &mdash; may your dramas always have happy endings, may you never run out of people to call at 11pm, and may this next year be the one where everything you're quietly hoping for actually lands.</p>
+    <p class="letter-sign">Love you, twin. Always.</p>
+    <div class="letter-actions">
+      <button class="hug-btn" id="hugBtn" type="button">&#129293; Send a Virtual Hug</button>
+      <button class="close-letter" id="closeLetterBtn" type="button">close</button>
+    </div>
+  </div>
+</div>
+
+<!-- EPISODE 5: FINALE -->
+<section id="ep5" data-scene="ep5">
+  <div class="ep-tag"><span class="ep-num">Finale</span></div>
+  <h2 class="ep-title">Happy Birthday, Sana</h2>
+  <p class="ep-sub">One last scene before the credits roll. Spin the 3D cake and blow out the candles.</p>
+
+  <div class="cake-3d-stage" id="cakeStage">
+    <canvas id="three-cake" aria-label="Interactive 3D 21st birthday cake"></canvas>
+  </div>
+
+  <div class="cake-actions">
+    <button class="cake-btn" id="blowBtn" type="button">&#127874; Blow Out Candles</button>
+    <button class="cake-btn secondary" id="micBlowBtn" type="button">&#127908; Blow Into Mic</button>
+    <button class="cake-btn secondary" id="relightBtn" type="button" hidden>&#10024; Relight &amp; Wish Again</button>
+  </div>
+
+  <div class="finale-msg" id="finaleMsg">drag to spin &bull; tap cake or blow out the candles</div>
+  <div class="credits">made by the twin who's known you the longest &bull; happy 21st, forever my shorty</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
